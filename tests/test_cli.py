@@ -527,8 +527,14 @@ class TestMainIntegration:
         assert result == 1
         assert "not supported" in captured.err
 
-    def test_invalid_db_path(self):
-        result = main(["--db", "/dev/null/invalid.db", "health"])
+    def test_invalid_db_path(self, tmp_path):
+        # The parent must be a *file*, so the DB can never be created on any
+        # platform. "/dev/null/invalid.db" only fails on POSIX: on Windows the
+        # path resolves to "<drive>:\dev\null\invalid.db", which sqlite happily
+        # creates, so the CLI exited 0 and this test failed.
+        blocker = tmp_path / "not-a-directory"
+        blocker.write_text("x", encoding="utf-8")
+        result = main(["--db", str(blocker / "invalid.db"), "health"])
         assert result == 2  # DB open error
 
     def test_shorthand_no_subcommand(self, fact_db, capsys):

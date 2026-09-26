@@ -28,6 +28,16 @@ dev = [
     "ruff>=0.15.10",
 ]
 
+# Hermes' package manager treats ANY plugin directory holding a pyproject.toml as a
+# uv workspace member and installs it on every `hermes update`. Without a build-system
+# uv cannot build the project, so it silently skips the [project.scripts] entry point
+# ("Skipping installation of entry points ... because this project is not packaged") and
+# the documented `cronalytics` CLI never lands on PATH. Declaring the backend makes the
+# editable install -- and the CLI -- work under both `hermes update` and `pip install -e`.
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
 [tool.setuptools]
 packages = ["cronalytics"]
 
