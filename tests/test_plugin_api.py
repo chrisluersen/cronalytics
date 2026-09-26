@@ -109,13 +109,13 @@ from pathlib import Path
 RETRY_DELAYS = [3.0, 8.0, 15.0]
 JITTER_MAX = 2.0
 MAX_RETRIES = 3
-HERMES_HOME = Path("{tmp_path}")
+HERMES_HOME = Path("{tmp_path.as_posix()}")
 STATE_DB = HERMES_HOME / "state.db"
 FACT_DB = HERMES_HOME / "fact.db"
 WATERMARK_FILE = HERMES_HOME / "watermark.json"
 PENDING_FILE = HERMES_HOME / "pending.jsonl"
 OUTPUT_DIR = HERMES_HOME / "cron" / "output"
-PLUGIN_DIR = Path("{plugin_dir}")
+PLUGIN_DIR = Path("{plugin_dir.as_posix()}")
 """
     )
 

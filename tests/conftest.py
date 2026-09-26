@@ -60,7 +60,11 @@ def temp_db():
     with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as f:
         path = Path(f.name)
     yield path
-    with contextlib.suppress(FileNotFoundError):
+    # On Windows a still-open sqlite connection holds the file lock at teardown,
+    # so unlink can raise PermissionError (WinError 32). The temp file is under
+    # the OS temp dir and released on process exit — tolerate the lock rather
+    # than fail the (already-passing) test.
+    with contextlib.suppress(OSError):
         path.unlink()
 
 
@@ -79,7 +83,11 @@ def temp_watermark():
         json.dump({"last_ended_at": None, "last_sync": None, "rows_synced": 0}, f)
         path = Path(f.name)
     yield path
-    with contextlib.suppress(FileNotFoundError):
+    # On Windows a still-open sqlite connection holds the file lock at teardown,
+    # so unlink can raise PermissionError (WinError 32). The temp file is under
+    # the OS temp dir and released on process exit — tolerate the lock rather
+    # than fail the (already-passing) test.
+    with contextlib.suppress(OSError):
         path.unlink()
 
 

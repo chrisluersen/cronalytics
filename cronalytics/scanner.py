@@ -113,7 +113,7 @@ def _load_jobs_json(jobs_path: Path) -> list[dict[str, Any]]:
     if not jobs_path.exists():
         return []
     try:
-        data = json.loads(jobs_path.read_text())
+        data = json.loads(jobs_path.read_text(encoding="utf-8"))
         jobs = data.get("jobs", [])
         return [
             {"id": j["id"], "name": j.get("name", j["id"])}

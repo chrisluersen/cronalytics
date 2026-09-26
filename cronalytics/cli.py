@@ -250,7 +250,7 @@ def _load_job_names(jobs_path: Path = _JOBS_PATH) -> dict[str, str]:
     if not jobs_path.exists():
         return {}
     try:
-        data = json.loads(jobs_path.read_text())
+        data = json.loads(jobs_path.read_text(encoding="utf-8"))
         if isinstance(data, dict) and "jobs" in data and isinstance(data["jobs"], list):
             return {j.get("id", ""): j.get("name", "") for j in data["jobs"]}
         if isinstance(data, dict):

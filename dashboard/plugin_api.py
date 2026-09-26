@@ -61,7 +61,7 @@ _JOBS_PATH = HERMES_HOME / "cron" / "jobs.json"
 def _load_job_names() -> dict[str, dict]:
     """Read ~/.hermes/cron/jobs.json and build {job_id: {name, schedule, no_agent}} mapping."""
     try:
-        raw = _JOBS_PATH.read_text()
+        raw = _JOBS_PATH.read_text(encoding="utf-8")
         data = json.loads(raw)
     except (OSError, json.JSONDecodeError):
         return {}

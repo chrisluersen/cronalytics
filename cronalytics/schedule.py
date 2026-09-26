@@ -24,7 +24,7 @@ except ImportError:  # pragma: no cover
 def _load_job_defs(jobs_json_path: Path) -> dict[str, dict[str, Any]]:
     """Return {job_id: job_def} from jobs.json."""
     try:
-        data = json.loads(jobs_json_path.read_text())
+        data = json.loads(jobs_json_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}
     return {j["id"]: j for j in data.get("jobs", [])}

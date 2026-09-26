@@ -21,7 +21,11 @@ dev = [
     "httpx>=0.27",
     "mypy>=2.0.0",
     "pytest>=9.0.3",
-    "ruff>=0.15.12",
+    # Floored at the Hermes Agent host's own dev pin (ruff==0.15.10) on purpose:
+    # Hermes locks every enabled plugin's dev group into one shared uv workspace,
+    # so a floor above the host's exact pin makes the whole workspace
+    # unsatisfiable and fails `hermes update`.
+    "ruff>=0.15.10",
 ]
 
 [tool.setuptools]
