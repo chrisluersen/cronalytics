@@ -15,6 +15,10 @@ from .cronalytics import config, facts, ingester
 def register(ctx) -> None:
     """Wire hooks and ensure fact DB is ready."""
     # Eager schema creation so the DB exists before any hooks fire.
+    # The data dir is created here: on a fresh HERMES_HOME (new profile, plugin
+    # doctor's temp home) nothing else has made it yet, and sqlite3.connect on a
+    # missing parent raises "unable to open database file".
+    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
     facts.ensure_schema(config.FACT_DB)
     # Recover any orphaned pending items from a previous gateway run.
     ingester.start()
